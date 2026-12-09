@@ -7,34 +7,27 @@ import com.dsaj.concepts.dsa.utils.ArrayUtils;
 import com.dsaj.concepts.dsa.utils.SystemUtils;
 
 class LC22GenerateParenthesesSolution {
-    public void generateParenthesisHelper(List<String> result, int n1, int n2, StringBuilder currentString) {
-
-        if(n1 == 0 && n2 == 0) {
+    private void generateParenthesisHelper(List<String> result, int n1, int n2, int target, StringBuilder currentString) {
+        
+        if(currentString.length() == 2*target) {
             result.add(currentString.toString());
             return;
         }
 
-        if(n1 == n2) {
-            generateParenthesisHelper(result, n1-1, n2, currentString.append("("));
+        if (n2 <= n1 && n1 < target) {
+            generateParenthesisHelper(result, n1 + 1, n2, target, currentString.append("("));
             currentString.setLength(currentString.length() - 1);
-        } else if(n1 < n2) {
-            if(n1 != 0) {
-                generateParenthesisHelper(result, n1-1, n2, currentString.append("("));
+        }
 
-                currentString.setLength(currentString.length() - 1);
-            }
-            
-            generateParenthesisHelper(result, n1, n2-1, currentString.append(")"));
-            currentString.setLength(currentString.length() - 1);
-        } else {
-            generateParenthesisHelper(result, n1, n2-1, currentString.append(")"));
+        if(n2 < n1) {
+            generateParenthesisHelper(result, n1, n2 + 1, target, currentString.append(")"));
             currentString.setLength(currentString.length() - 1);
         }
     }
 
     public List<String> generateParenthesis(int n) {
         List<String> result = new ArrayList<>();
-        generateParenthesisHelper(result, n, n, new StringBuilder());
+        generateParenthesisHelper(result, 0, 0, n, new StringBuilder());
         return result;
     }
 }
@@ -46,7 +39,7 @@ public class LC22GenerateParentheses {
         int n = SystemUtils.takeIntInput("Enter value of n: ");
 
         List<String> list = solution.generateParenthesis(n);
-        
+
         ArrayUtils.printList(list);
     }
 }
